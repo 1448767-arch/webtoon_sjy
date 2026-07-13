@@ -3,175 +3,454 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>만화방 데이트</title>
+<title>안녕 신지유</title>
 
 <style>
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-button { -webkit-appearance: none; appearance: none; font: inherit; }
+  * {
+    box-sizing: border-box;
+  }
 
-body{
-  margin:0;
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:24px;
-  overflow:hidden;
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
 
-  background-image:
-    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
-    url("01.jpg");
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  transition: background-image .5s ease;
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    overflow: hidden;
 
-  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-}
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.38)),
+      url("01.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.5s ease;
 
-.card{
-  width:100%;
-  max-width:420px;
-  background:rgba(255,255,255,.95);
-  border-radius:20px;
-  padding:32px;
-  text-align:center;
-  box-shadow:0 15px 40px rgba(0,0,0,.25);
-  position:relative;
-  z-index:10; /* ✅ 클릭 안 막히게 */
-}
+    font-family:
+      system-ui,
+      -apple-system,
+      "Apple SD Gothic Neo",
+      "Noto Sans KR",
+      sans-serif;
+  }
 
-h1{
-  font-size:20px;
-  line-height:1.6;
-  margin:0 0 24px;
-}
+  .card {
+    width: 100%;
+    max-width: 460px;
+    padding: 30px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+  }
 
-.btn-container{
-  position:relative;
-  width:280px;
-  height:56px;
-  margin:0 auto;
-  touch-action: manipulation; /* ✅ 모바일 탭 반응 개선 */
-}
+  h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+    color: #222;
+  }
 
-.btn{
-  position:absolute;
-  top:0;
-  width:120px;
-  height:48px;
-  border:none;
-  border-radius:30px;
-  font-size:16px;
-  cursor:pointer;
-  user-select:none;
-  z-index:20;            /* ✅ 클릭 안 막히게 */
-  pointer-events:auto;   /* ✅ 클릭 안 막히게 */
-  transition: transform .15s ease;
-}
+  .intro {
+    margin: 0 0 26px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+  }
 
-.btn:active{ transform:scale(.98); }
+  .section {
+    margin-bottom: 24px;
+    text-align: left;
+  }
 
-.yes{ left:0; background:#ff4d6d; color:#fff; }
-.no { left:160px; background:#d6d6d6; color:#111; }
+  .section-title {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #333;
+  }
 
-.result{
-  margin-top:18px;
-  font-size:20px;
-  font-weight:700;
-  color:#ff4d6d;
-  display:none;
-}
+  input[type="date"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 2px solid #ececec;
+    border-radius: 14px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    outline: none;
+    cursor: pointer;
+  }
 
-.heart{
-  position:fixed;
-  pointer-events:none;
-  animation: float 2.8s linear forwards;
-  z-index:5;
-}
+  input[type="date"]:focus {
+    border-color: #ff6b81;
+  }
 
-@keyframes float{
-  0%{ transform:translateY(0); opacity:1; }
-  100%{ transform:translateY(-300px); opacity:0; }
-}
+  .place-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .place-option {
+    position: relative;
+  }
+
+  .place-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .place-option label {
+    min-height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 8px;
+    border: 2px solid #ececec;
+    border-radius: 15px;
+    background: #fff;
+    color: #444;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.18s ease;
+    user-select: none;
+  }
+
+  .place-option label:hover {
+    transform: translateY(-2px);
+    border-color: #ffb3c1;
+  }
+
+  .place-option input:checked + label {
+    border-color: #ff4d6d;
+    background: #fff0f3;
+    color: #e63956;
+    box-shadow: 0 6px 16px rgba(255, 77, 109, 0.15);
+  }
+
+  .message {
+    min-height: 24px;
+    margin: -5px 0 12px;
+    color: #e63956;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .btn-container {
+    width: 300px;
+    height: 64px;
+    margin: 0 auto;
+    position: relative;
+    touch-action: manipulation;
+  }
+
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+    font: inherit;
+  }
+
+  .btn {
+    position: absolute;
+    top: 4px;
+    width: 128px;
+    height: 50px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    z-index: 20;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .yes {
+    left: 0;
+    background: #ff4d6d;
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(255, 77, 109, 0.25);
+  }
+
+  .no {
+    left: 172px;
+    background: #d9d9d9;
+    color: #222;
+  }
+
+  .result {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 16px;
+    background: #fff0f3;
+    color: #e63956;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+
+  .heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    animation: floatUp 2.8s linear forwards;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(0.8);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(-320px) scale(1.3);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    body {
+      padding: 16px;
+    }
+
+    .card {
+      padding: 24px 20px;
+    }
+
+    .btn-container {
+      width: 270px;
+    }
+
+    .btn {
+      width: 115px;
+    }
+
+    .no {
+      left: 155px;
+    }
+  }
 </style>
 </head>
 
 <body>
-  <div class="card">
-    <h1>
-      신지유 잘지내고있음? 8월달에 보자 ♡<br>
-      안덥겠지? 시원한데서 재밌게놀자.
-    </h1>
+  <main class="card">
+    <h1>지유안녕 8월달에 보자 💌</h1>
+
+    <p class="intro">
+      날짜와 장소를 골라주세요.<br />
+      재미있고 시원하게 놀자 ♡
+    </p>
+
+    <section class="section">
+      <label class="section-title" for="dateInput">1. 날짜 선택</label>
+      <input type="date" id="dateInput" />
+    </section>
+
+    <section class="section">
+      <span class="section-title">2. 장소 선택</span>
+
+      <div class="place-grid">
+        <!-- 장소 이름은 아래 value와 label 문구를 바꾸면 됩니다. -->
+        <div class="place-option">
+          <input
+            type="radio"
+            name="place"
+            id="place1"
+            value="강남역 캣툰"
+          />
+          <label for="place1">📚 강남역 캣툰</label>
+        </div>
+
+        <div class="place-option">
+          <input
+            type="radio"
+            name="place"
+            id="place2"
+            value="아지트 룸카페(강남)"
+          />
+          <label for="place2">🎬 아지트 룸카페(강남)</label>
+        </div>
+
+        <div class="place-option">
+          <input
+            type="radio"
+            name="place"
+            id="place3"
+            value="대박 만화방(석촌역)"
+          />
+          <label for="place3">대박 만화방(석촌역)</label>
+        </div>
+
+        <div class="place-option">
+          <input
+            type="radio"
+            name="place"
+            id="place4"
+            value="지유추천 만화카페"
+          />
+          <label for="place4">지유추천 만화카페</label>
+        </div>
+      </div>
+    </section>
+
+    <div class="message" id="message"></div>
 
     <div class="btn-container" id="btnArea">
       <button class="btn yes" id="yesBtn" type="button">Yes</button>
       <button class="btn no" id="noBtn" type="button">No</button>
     </div>
 
-    <div class="result" id="result">❤️ 우리 화이트데이 데이트 확정 ❤️</div>
-  </div>
+    <div class="result" id="result"></div>
+  </main>
 
 <script>
 (function () {
-  const yesBtn = document.getElementById("yesBtn") || document.querySelector(".yes");
-  const noBtn  = document.getElementById("noBtn")  || document.querySelector(".no");
-  const btnArea = document.getElementById("btnArea") || document.querySelector(".btn-container");
+  const dateInput = document.getElementById("dateInput");
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const btnArea = document.getElementById("btnArea");
+  const message = document.getElementById("message");
   const result = document.getElementById("result");
 
-  if (!yesBtn || !noBtn || !btnArea) {
-    // 요소가 없으면(복붙 실수) 그냥 종료
+  if (!dateInput || !yesBtn || !noBtn || !btnArea || !message || !result) {
     return;
   }
 
-  yesBtn.addEventListener("click", () => {
+  // 오늘 이전 날짜는 선택하지 못하도록 설정
+  const today = new Date();
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  )
+    .toISOString()
+    .split("T")[0];
+
+  dateInput.min = localToday;
+
+  yesBtn.addEventListener("click", function () {
+    const selectedDate = dateInput.value;
+    const selectedPlace = document.querySelector(
+      'input[name="place"]:checked'
+    );
+
+    if (!selectedDate && !selectedPlace) {
+      showMessage("날짜와 장소를 먼저 선택해주세요!");
+      return;
+    }
+
+    if (!selectedDate) {
+      showMessage("데이트 날짜를 먼저 선택해주세요!");
+      return;
+    }
+
+    if (!selectedPlace) {
+      showMessage("데이트 장소를 하나 선택해주세요!");
+      return;
+    }
+
+    message.textContent = "";
+
+    const formattedDate = formatKoreanDate(selectedDate);
+
+    result.innerHTML =
+      "❤️ 데이트 확정 ❤️<br>" +
+      formattedDate +
+      "<br>" +
+      selectedPlace.value +
+      "에서 만나자!";
+
+    result.style.display = "block";
+
     document.body.style.backgroundImage =
       'linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("02.jpg")';
-    if (result) result.style.display = "block";
+
     createHearts();
   });
 
-  function createHearts(){
-    for(let i=0;i<20;i++){
-      const h=document.createElement("div");
-      h.className="heart";
-      h.textContent="❤️";
-      h.style.left = (Math.random()*window.innerWidth) + "px";
-      h.style.top  = window.innerHeight + "px";
-      document.body.appendChild(h);
-      setTimeout(()=>h.remove(), 2800);
+  function showMessage(text) {
+    message.textContent = text;
+    result.style.display = "none";
+  }
+
+  function formatKoreanDate(dateString) {
+    const date = new Date(dateString + "T00:00:00");
+
+    return new Intl.DateTimeFormat("ko-KR", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      weekday: "short"
+    }).format(date);
+  }
+
+  function createHearts() {
+    for (let i = 0; i < 24; i++) {
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+      heart.textContent = Math.random() > 0.5 ? "❤️" : "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + 20 + "px";
+      heart.style.fontSize = 18 + Math.random() * 18 + "px";
+      heart.style.animationDelay = Math.random() * 0.6 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(function () {
+        heart.remove();
+      }, 3500);
     }
   }
 
-  function moveNo(){
-    const w = noBtn.offsetWidth || 120;
-    const h = noBtn.offsetHeight || 48;
-    const maxX = btnArea.clientWidth - w;
-    const maxY = btnArea.clientHeight - h;
+  function moveNoButton() {
+    const buttonWidth = noBtn.offsetWidth || 128;
+    const buttonHeight = noBtn.offsetHeight || 50;
+    const maxX = Math.max(0, btnArea.clientWidth - buttonWidth);
+    const maxY = Math.max(0, btnArea.clientHeight - buttonHeight);
 
-    const x = Math.max(0, Math.random()*maxX);
-    const y = Math.max(0, Math.random()*maxY);
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
 
     noBtn.style.left = x + "px";
-    noBtn.style.top  = y + "px";
+    noBtn.style.top = y + "px";
   }
 
-  // PC: 올리면 도망
-  noBtn.addEventListener("mouseenter", moveNo);
+  noBtn.addEventListener("mouseenter", moveNoButton);
 
-  // 모바일: 누르려는 순간 도망
-  noBtn.addEventListener("touchstart", (e) => {
-    e.preventDefault();
-    moveNo();
-  }, { passive:false });
+  noBtn.addEventListener(
+    "touchstart",
+    function (event) {
+      event.preventDefault();
+      moveNoButton();
+    },
+    { passive: false }
+  );
 
-  // 클릭도 방지
-  noBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    moveNo();
+  noBtn.addEventListener("click", function (event) {
+    event.preventDefault();
+    moveNoButton();
   });
-
+})();
+</script>
+</body>
+</html>
 })();
 </script>
 </body>
